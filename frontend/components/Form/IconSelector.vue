@@ -2,6 +2,7 @@
   import { Label } from "~/components/ui/label";
   import { Button } from "~/components/ui/button";
   import { availableIcons } from "~/lib/icons";
+  import MdiIconBrowser from "~/components/Form/MdiIconBrowser.vue";
 
   const props = defineProps({
     modelValue: {
@@ -51,6 +52,7 @@
           <component :is="icon.component" class="size-5" />
         </Button>
       </div>
+      <MdiIconBrowser v-model="value" />
     </div>
   </div>
 </template>

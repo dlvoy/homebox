@@ -1,3 +1,19 @@
 {
-  "fork": {}
+  "fork": {
+    "icon_browser": {
+      "browse": "Browse all icons",
+      "hide": "Hide icon browser",
+      "search": "Search icons",
+      "search_placeholder": "Search by name, e.g. hammer, car, lamp",
+      "category": "Category",
+      "all_categories": "All categories",
+      "matches": "{ count, plural, =0 {No icons found} one {# icon} other {# icons} }",
+      "show_more": "Show more",
+      "loading": "Loading icons…",
+      "load_error": "Could not load the icons.",
+      "selected": "Selected icon: { name }",
+      "select": "Select icon { name }",
+      "clear": "Clear icon { name }"
+    }
+  }
 }

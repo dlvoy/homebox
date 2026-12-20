@@ -1,3 +1,19 @@
 {
-  "fork": {}
+  "fork": {
+    "icon_browser": {
+      "browse": "Przeglądaj wszystkie ikony",
+      "hide": "Ukryj przeglądarkę ikon",
+      "search": "Szukaj ikon",
+      "search_placeholder": "Szukaj po nazwie (angielskiej), np. hammer, car, lamp",
+      "category": "Kategoria",
+      "all_categories": "Wszystkie kategorie",
+      "matches": "{ count, plural, =0 {Nie znaleziono ikon} one {# ikona} few {# ikony} many {# ikon} other {# ikony} }",
+      "show_more": "Pokaż więcej",
+      "loading": "Wczytywanie ikon…",
+      "load_error": "Nie udało się wczytać ikon.",
+      "selected": "Wybrana ikona: { name }",
+      "select": "Wybierz ikonę { name }",
+      "clear": "Usuń ikonę { name }"
+    }
+  }
 }

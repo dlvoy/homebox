@@ -1,3 +1,5 @@
+import { h, type FunctionalComponent } from "vue";
+import MdiIcon from "~/components/global/MdiIcon.vue";
 import MdiTagOutline from "~icons/mdi/tag-outline";
 import MdiTreeOutline from "~icons/mdi/tree-outline";
 import MdiBagSuitcaseOutline from "~icons/mdi/bag-suitcase-outline";
@@ -42,7 +44,26 @@ export function getIconComponent(iconName: string | undefined): any {
     return defaultIcon;
   }
   const icon = availableIcons.find(i => i.name === iconName);
-  return icon ? icon.component : defaultIcon;
+  return icon ? icon.component : mdiIconComponent(iconName);
+}
+
+// Fork (docs/specs/02-mdi-tag-icons): any other name is an MDI icon, rendered by MdiIcon once its
+// part of the set has loaded. One component per name, so re-renders keep the same instance.
+const mdiIconComponents = new Map<string, FunctionalComponent>();
+
+function mdiIconComponent(name: string): FunctionalComponent {
+  let component = mdiIconComponents.get(name);
+  if (!component) {
+    component = (_props, { attrs }) => h(MdiIcon, { ...attrs, name });
+    component.inheritAttrs = false;
+    component.displayName = `MdiIcon(${name})`;
+    mdiIconComponents.set(name, component);
+  }
+  return component;
+}
+
+export function isPresetIcon(iconName: string | undefined): boolean {
+  return !!iconName && availableIcons.some(i => i.name === iconName);
 }
 
 export const defaultIcon = MdiTagOutline;
