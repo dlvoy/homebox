@@ -3,6 +3,7 @@ import type { EntitySummary } from "~/lib/api/types/data-contracts";
 import type { DaisyTheme } from "~~/lib/data/themes";
 
 export type ViewType = "table" | "card" | "icons";
+export type HomeRecentView = "icons" | "table";
 
 export type DuplicateSettings = {
   copyMaintenance: boolean;
@@ -37,6 +38,8 @@ export type LocationViewPreferences = {
     query: string;
     id: string;
   }[];
+  // Home page "Recently added" view (fork)
+  homeRecentView: HomeRecentView;
 };
 export type PreferenceSyncConfig = Partial<Record<keyof LocationViewPreferences, boolean>>;
 type PreferenceChange = true | Record<string, PreferenceChange>;
@@ -64,10 +67,12 @@ const DEFAULT_PREFERENCES: LocationViewPreferences = {
     enabled: true,
   },
   savedSearches: [],
+  homeRecentView: "icons",
 };
 let syncConfig: PreferenceSyncConfig = {
   itemDisplayView: false,
   shownMultiTabWarning: false,
+  homeRecentView: false,
 };
 
 let syncInitialized = false;

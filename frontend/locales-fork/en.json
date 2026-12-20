@@ -17,6 +17,13 @@
     },
     "item_view": {
       "icons": "Icons"
+    },
+    "home": {
+      "recent_view": "Recently added view",
+      "recent_view_icons": "Icons",
+      "recent_view_table": "Table",
+      "pagination": "Recently added pages",
+      "page": "Page { page }"
     }
   }
 }
