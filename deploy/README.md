@@ -67,7 +67,7 @@ curl -s localhost:7746/api/v1/status                           # build.version =
 docker rm -f hb-new && docker volume rm hb-check
 ```
 
-The demo user is `demo@example.com` / `demo` (seeded by `HBOX_DEMO`), at http://localhost:7746.
+The demo user is `demo@example.com` / `demodemo` (seeded by `HBOX_DEMO`; `HBOX_DEMO_PASSWORD` overrides it), at http://localhost:7746.
 
 ## Deploy
 
