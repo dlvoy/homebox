@@ -7,7 +7,8 @@ Release: first deployed to box.dzienia.pl on 2026-12-21, image
 
 ## Done
 
-- `upstream` remote; `custom` branch with one commit per intent, based on `v0.27.1`.
+- `upstream` remote; `custom` branch with one commit per intent, based on `v0.27.1`, pushed to
+  `origin/custom` (github.com/dlvoy/homebox).
 - `CLAUDE.md`, `docs/specs/`, `deploy/build-and-push.sh`, `deploy/build-and-push.ps1`,
   `deploy/README.md`.
 - Local check: the image starts on a database created by the official v0.27.1 image
@@ -25,11 +26,10 @@ Release: first deployed to box.dzienia.pl on 2026-12-21, image
 - The registry also holds `622eb1eb-amd64`, a build on upstream `main` that fails to start on
   the live database, and `62501ed6-amd64`, an intermediate build (blank placeholder image on
   nested pages). Neither should be deployed.
-- `custom` and the backup branch `custom-on-main` exist only in the local clone until pushed.
+- The backup branch `custom-on-main` exists only in the local clone (`custom` is on `origin`).
 - On v0.27.1, `pnpm typecheck` reports about 190 errors in upstream code (fixed upstream after the
   release); fork-touched files add none.
 
 ## Open questions
 
-- Push `custom` to `origin` (GitHub) as a backup of the fork commits?
 - Drop `custom-on-main` once `custom` sits on a release that includes upstream's newer frontend.
