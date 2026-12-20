@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import ItemCard from "@/components/Item/Card.vue";
+  import ItemIconTile from "@/components/Item/IconTile.vue";
   import type { EntitySummary } from "~/lib/api/types/data-contracts";
   import type { Table as TableType } from "@tanstack/vue-table";
   import MdiSelectSearch from "~icons/mdi/select-search";
@@ -11,6 +12,8 @@
   const props = defineProps<{
     table: TableType<EntitySummary>;
     locationFlatTree?: FlatTreeItem[];
+    /** Icons view: small image tiles instead of cards. */
+    compact?: boolean;
   }>();
 
   defineEmits<{
@@ -53,6 +56,15 @@
   <div v-if="table.getRowModel().rows?.length === 0" class="flex flex-col items-center gap-2">
     <MdiSelectSearch class="size-10" />
     <p>{{ $t("items.no_results") }}</p>
+  </div>
+  <div v-else-if="compact" class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+    <ItemIconTile
+      v-for="item in table.getRowModel().rows"
+      :key="item.original.id"
+      :item="item.original"
+      :table-row="preferences.quickActions.enabled ? item : undefined"
+      :location-flat-tree="locationFlatTree"
+    />
   </div>
   <div v-else class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
     <ItemCard

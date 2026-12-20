@@ -2,7 +2,7 @@ import type { Ref } from "vue";
 import type { EntitySummary } from "~/lib/api/types/data-contracts";
 import type { DaisyTheme } from "~~/lib/data/themes";
 
-export type ViewType = "table" | "card";
+export type ViewType = "table" | "card" | "icons";
 
 export type DuplicateSettings = {
   copyMaintenance: boolean;

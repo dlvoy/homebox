@@ -3,6 +3,7 @@
   import type { EntitySummary } from "~~/lib/api/types/data-contracts";
   import MdiCardTextOutline from "~icons/mdi/card-text-outline";
   import MdiTable from "~icons/mdi/table";
+  import MdiViewGridOutline from "~icons/mdi/view-grid-outline";
   import { Badge } from "@/components/ui/badge";
   import { Button, ButtonGroup } from "@/components/ui/button";
   import BaseSectionHeader from "@/components/Base/SectionHeader.vue";
@@ -84,6 +85,14 @@
             >
               <MdiTable class="size-5" />
               {{ $t("components.item.view.selectable.table") }}
+            </Button>
+            <Button
+              size="sm"
+              :variant="itemView === 'icons' ? 'default' : 'outline'"
+              @click="setViewPreference('icons')"
+            >
+              <MdiViewGridOutline class="size-5" />
+              {{ $t("fork.item_view.icons") }}
             </Button>
           </ButtonGroup>
         </div>

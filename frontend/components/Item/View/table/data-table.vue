@@ -26,12 +26,13 @@
   import DataTableControls from "./data-table-controls.vue";
   import type { Pagination } from "../pagination";
   import Switch from "~/components/ui/switch/Switch.vue";
+  import type { ViewType } from "~~/composables/use-preferences";
 
   const props = defineProps<{
     columns: ColumnDef<EntitySummary, TValue>[];
     data: EntitySummary[];
     disableControls?: boolean;
-    view: "table" | "card";
+    view: ViewType;
     locationFlatTree?: FlatTreeItem[];
     externalPagination?: Pagination;
   }>();
@@ -261,7 +262,12 @@
           :external-pagination="externalPagination"
         />
       </div>
-      <CardView :table="table" :location-flat-tree="locationFlatTree" @refresh="$emit('refresh')" />
+      <CardView
+        :table="table"
+        :location-flat-tree="locationFlatTree"
+        :compact="props.view === 'icons'"
+        @refresh="$emit('refresh')"
+      />
       <div v-if="!props.disableControls" class="pt-2">
         <DataTableControls
           :table="table"

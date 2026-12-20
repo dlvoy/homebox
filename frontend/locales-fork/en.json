@@ -14,6 +14,9 @@
       "selected": "Selected icon: { name }",
       "select": "Select icon { name }",
       "clear": "Clear icon { name }"
+    },
+    "item_view": {
+      "icons": "Icons"
     }
   }
 }

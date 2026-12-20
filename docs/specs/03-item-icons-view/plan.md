@@ -13,9 +13,15 @@ Edits to upstream files are a few lines each.
   - Props as `ItemCard`: `item`, `locationFlatTree`, `tableRow`.
   - Image URL, image fit and location strings computed as in `Item/Card.vue` (copied, not
     shared, to keep the upstream card untouched).
-  - `aspect-square` image area, checkbox top left, name top right
-    (`text-xs font-semibold line-clamp-2`, `bg-background/80 backdrop-blur-sm`), location badges
-    bottom (`truncate`).
+  - `aspect-1` image area (the `@tailwindcss/aspect-ratio` plugin replaces `aspect-square`),
+    checkbox top left, name top right (`text-xs font-semibold line-clamp-2`,
+    `bg-background/80 backdrop-blur-sm`), parent badge bottom (`truncate`), outside the tile
+    link so links do not nest.
+  - Rebase checklist: `IconTile.vue` copies `Item/Card.vue` of the base release, so compare
+    them after each rebase. Known upcoming changes: the placeholder becomes `./no-image.jpg`
+    once the base serves a `<base href>` (sub-path support, #1600), and the own-location badge
+    arrives with `EntitySummary.location` (#1809); a version with both is on branch
+    `custom-on-main`.
 - `frontend/composables/use-preferences.ts` (upstream, small edit): `ViewType` adds `"icons"`.
 - `frontend/components/Item/View/Selectable.vue` (upstream, small edit): third button in the
   `ButtonGroup`, icon `mdi:view-grid-outline`, label `fork.item_view.icons`.

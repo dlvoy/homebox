@@ -16,12 +16,13 @@ with its name, so many more items fit on screen than in the card view.
   - the selection checkbox in the top left corner when quick actions are on;
   - the item's name in the top right corner, in small text (at most two lines) on a translucent
     background;
-  - the parent / own location badges along the bottom edge, as on cards, cut to one line each;
+  - the parent badge along the bottom edge, as on cards, cut to one line (once the base release
+    has upstream's own-location badge on cards, #1809, the tile shows it too);
   - no description, tags, quantity, insured or archived marks.
 - Tiles are square and smaller than cards: 2 per row on phones, then 3, 4 and 6 per row as the
   screen gets wider.
-- The whole tile opens the item (or the location, for location entities); the location badges
-  open their own location, as on cards.
+- The whole tile opens the item (or the location, for location entities); the parent badge
+  opens the parent, as on cards.
 - Selection, the bulk actions menu, page size and pagination work as in card view.
 - The chosen view is remembered per device, like Card and Table today.
 
