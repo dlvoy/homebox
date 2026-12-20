@@ -57,6 +57,14 @@ export const messages = () => {
     const key = path.slice(9, -5);
     messages[key] = modules[path];
   }
+  // Fork-only strings (top-level "fork" key), kept apart from the Weblate-managed locales.
+  const forkModules = import.meta.glob("~//locales-fork/*.json", { eager: true, import: "default" });
+  for (const path in forkModules) {
+    const key = path.slice(path.lastIndexOf("/") + 1, -5);
+    if (messages[key]) {
+      messages[key] = { ...messages[key], ...(forkModules[path] as Record<string, any>) };
+    }
+  }
   return messages;
 };
 
