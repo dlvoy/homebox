@@ -24,6 +24,9 @@
       "recent_view_table": "Tabela",
       "pagination": "Strony ostatnio dodanych",
       "page": "Strona { page }"
+    },
+    "sidebar": {
+      "latest_item": "Najnowszy przedmiot: { name }"
     }
   }
 }

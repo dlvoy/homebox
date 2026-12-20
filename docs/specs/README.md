@@ -36,3 +36,4 @@ Intents refer to each other with relative links, e.g. `[02](../02-name/intent.md
 | 02 | [Any Material Design icon for tags](02-mdi-tag-icons/intent.md) | done |
 | 03 | [Icons view mode for item lists](03-item-icons-view/intent.md) | done |
 | 04 | [Recently added on the home page: views and pagination](04-home-recently-added/intent.md) | done |
+| 05 | [Newest item's picture in the sidebar](05-sidebar-latest-item/intent.md) | done |

@@ -22,11 +22,7 @@
           <SidebarGroupLabel class="text-base group-data-[collapsible=icon]:hidden">{{
             $t("global.welcome", { username: username })
           }}</SidebarGroupLabel>
-          <NuxtLink class="group-data-[collapsible=icon]:hidden" to="/home">
-            <div class="flex size-24 items-center justify-center rounded-full bg-background-accent p-4">
-              <AppLogo />
-            </div>
-          </NuxtLink>
+          <AppSidebarLatestItem />
 
           <CollectionSelector />
 
@@ -293,7 +289,7 @@
   import ItemBarcodeModal from "~/components/Item/BarcodeModal.vue";
   import AppQuickMenuModal from "~/components/App/QuickMenuModal.vue";
   import AppScannerModal from "~/components/App/ScannerModal.vue";
-  import AppLogo from "~/components/App/Logo.vue";
+  import AppSidebarLatestItem from "~/components/App/SidebarLatestItem.vue";
   import AppHeaderDecor from "~/components/App/HeaderDecor.vue";
   import AppHeaderText from "~/components/App/HeaderText.vue";
   import CollectionSelector from "~/components/Collection/Selector.vue";

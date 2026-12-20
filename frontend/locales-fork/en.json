@@ -24,6 +24,9 @@
       "recent_view_table": "Table",
       "pagination": "Recently added pages",
       "page": "Page { page }"
+    },
+    "sidebar": {
+      "latest_item": "Newest item: { name }"
     }
   }
 }
