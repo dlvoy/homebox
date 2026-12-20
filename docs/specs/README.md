@@ -32,7 +32,7 @@ Intents refer to each other with relative links, e.g. `[02](../02-name/intent.md
 
 | # | Intent | State |
 | --- | --- | --- |
-| 01 | [Fork branch, image build and NAS deployment](01-fork-build-and-deploy/intent.md) | in progress |
-| 02 | [Any Material Design icon for tags](02-mdi-tag-icons/intent.md) | in progress |
-| 03 | [Icons view mode for item lists](03-item-icons-view/intent.md) | in progress |
-| 04 | [Recently added on the home page: views and pagination](04-home-recently-added/intent.md) | in progress |
+| 01 | [Fork branch, image build and NAS deployment](01-fork-build-and-deploy/intent.md) | done |
+| 02 | [Any Material Design icon for tags](02-mdi-tag-icons/intent.md) | done |
+| 03 | [Icons view mode for item lists](03-item-icons-view/intent.md) | done |
+| 04 | [Recently added on the home page: views and pagination](04-home-recently-added/intent.md) | done |
