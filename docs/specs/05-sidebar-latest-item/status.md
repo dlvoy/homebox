@@ -2,7 +2,8 @@
 
 **State:** done
 
-Release: not deployed yet (checked in a local build of the working tree, 2026-12-21).
+Release: deployed to box.dzienia.pl on 2026-12-21 in `v0.27.1+custom.af85bfa7`
+(`registry.dzienia.pl/homebox:af85bfa7-amd64`).
 
 ## Done
 

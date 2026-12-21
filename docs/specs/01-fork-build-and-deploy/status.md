@@ -3,7 +3,9 @@
 **State:** done
 
 Release: first deployed to box.dzienia.pl on 2026-12-21, image
-`registry.dzienia.pl/homebox:a6accbf9-amd64` (`v0.27.1+custom.a6accbf9`).
+`registry.dzienia.pl/homebox:a6accbf9-amd64` (`v0.27.1+custom.a6accbf9`). Now running
+`registry.dzienia.pl/homebox:af85bfa7-amd64` (`v0.27.1+custom.af85bfa7`, adds intent 05),
+deployed 2026-12-21.
 
 ## Done
 
