@@ -1,8 +1,9 @@
 # 06 Short QR codes: status
 
-**State:** in progress (built and checked locally, not deployed yet)
+**State:** done
 
-Release: none yet.
+Release: deployed to box.dzienia.pl on 2026-12-23 in `v0.27.1+custom.c2244a34`
+(`registry.dzienia.pl/homebox:c2244a34-amd64`, git tag `custom-20261223`).
 
 ## Done
 
