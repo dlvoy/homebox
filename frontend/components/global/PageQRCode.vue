@@ -6,11 +6,22 @@
   import { Button } from "@/components/ui/button";
   import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
   import { useDialog } from "@/components/ui/dialog-provider";
+  import QrVariantToggle from "~/components/App/QrVariantToggle.vue";
+  import { qrPngDataUrl, type QrVariant } from "~~/lib/short-qr";
+
+  // Fork (docs/specs/06-short-qr-codes): short asset URL, when the page has one.
+  const props = defineProps<{ shortUrl?: string | null }>();
+  const variant = ref<QrVariant>("short");
+  const activeShortUrl = computed(() => (variant.value === "short" && props.shortUrl) || null);
 
   const { openDialog } = useDialog();
 
+  function getPageUrl(): string {
+    return window.location.href;
+  }
+
   function getQRCodeUrl(): string {
-    const currentURL = window.location.href;
+    const currentURL = getPageUrl();
     // Adjust route import as needed
     return route(`/qrcode`, { data: encodeURIComponent(currentURL) });
   }
@@ -20,11 +31,21 @@
   <Dialog :dialog-id="DialogID.PageQRCode">
     <DialogContent>
       <DialogHeader>
-        <DialogTitle>
-          {{ $t("components.global.page_qr_code.page_url") }}
-        </DialogTitle>
+        <div class="mr-6 flex flex-wrap items-center justify-between gap-2">
+          <DialogTitle>
+            {{ $t("components.global.page_qr_code.page_url") }}
+          </DialogTitle>
+          <QrVariantToggle v-if="shortUrl" v-model="variant" />
+        </div>
       </DialogHeader>
-      <img :src="getQRCodeUrl()" />
+      <!-- The white padding is the quiet zone scanners need, also on dark themes. -->
+      <div v-if="activeShortUrl" class="bg-white p-8">
+        <img :src="qrPngDataUrl(activeShortUrl)" :alt="activeShortUrl" class="w-full [image-rendering:pixelated]" />
+      </div>
+      <img v-else :src="getQRCodeUrl()" />
+      <p class="break-all text-center text-sm">
+        {{ activeShortUrl ?? getPageUrl() }}
+      </p>
     </DialogContent>
   </Dialog>
 

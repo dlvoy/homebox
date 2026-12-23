@@ -25,6 +25,11 @@
       "pagination": "Strony ostatnio dodanych",
       "page": "Strona { page }"
     },
+    "qr": {
+      "variant": "Wariant kodu QR",
+      "short": "Krótki",
+      "long": "Długi"
+    },
     "sidebar": {
       "latest_item": "Najnowszy przedmiot: { name }"
     }

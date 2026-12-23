@@ -2,6 +2,8 @@
   import { useI18n } from "vue-i18n";
   import { type QueryValue, route } from "../../lib/api/base/urls";
   import PageQRCode from "./PageQRCode.vue";
+  import QrVariantToggle from "~/components/App/QrVariantToggle.vue";
+  import { printQrImage, qrPngDataUrl, shortAssetUrl, type QrVariant } from "~~/lib/short-qr";
   import { DialogID } from "@/components/ui/dialog-provider/utils";
   import { toast } from "@/components/ui/sonner";
   import MdiLoading from "~icons/mdi/loading";
@@ -26,7 +28,17 @@
   const props = defineProps<{
     type: string;
     id: string;
+    assetId?: string;
   }>();
+
+  // Fork (docs/specs/06-short-qr-codes): bare QR code of the short asset URL.
+  const shortUrl = computed(() =>
+    shortAssetUrl(window.location.origin, props.assetId ?? (props.type === "asset" ? props.id : undefined))
+  );
+  const variant = ref<QrVariant>("short");
+  const shortImage = computed(() =>
+    variant.value === "short" && shortUrl.value ? qrPngDataUrl(shortUrl.value) : undefined
+  );
 
   const pubApi = usePublicApi();
 
@@ -43,6 +55,11 @@
   const serverPrinting = ref(false);
 
   function browserPrint() {
+    if (shortImage.value) {
+      printQrImage(shortImage.value);
+      return;
+    }
+
     const printWindow = window.open(getLabelUrl(false), "popup=true");
 
     if (printWindow !== null) {
@@ -102,17 +119,31 @@
     <Dialog :dialog-id="DialogID.PrintLabel">
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            {{ $t("components.global.label_maker.print") }}
-          </DialogTitle>
+          <div class="mr-6 flex flex-wrap items-center justify-between gap-2">
+            <DialogTitle>
+              {{ $t("components.global.label_maker.print") }}
+            </DialogTitle>
+            <QrVariantToggle v-if="shortUrl" v-model="variant" />
+          </div>
           <DialogDescription>
             {{ $t("components.global.label_maker.confirm_description") }}
           </DialogDescription>
         </DialogHeader>
-        <img :src="getLabelUrl(false)" />
+        <img
+          v-if="shortImage"
+          :src="shortImage"
+          :alt="shortUrl ?? ''"
+          class="mx-auto w-48 [image-rendering:pixelated]"
+        />
+        <img v-else :src="getLabelUrl(false)" />
         <DialogFooter>
           <ButtonGroup>
-            <Button v-if="status?.labelPrinting || false" type="submit" :disabled="serverPrinting" @click="serverPrint">
+            <Button
+              v-if="!shortImage && (status?.labelPrinting || false)"
+              type="submit"
+              :disabled="serverPrinting"
+              @click="serverPrint"
+            >
               <MdiLoading v-if="serverPrinting" class="animate-spin" />
               {{ $t("components.global.label_maker.server_print") }}
             </Button>
@@ -152,7 +183,7 @@
           </TooltipContent>
         </Tooltip>
 
-        <PageQRCode />
+        <PageQRCode :short-url="shortUrl" />
       </ButtonGroup>
     </TooltipProvider>
   </div>

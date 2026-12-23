@@ -25,6 +25,11 @@
       "pagination": "Recently added pages",
       "page": "Page { page }"
     },
+    "qr": {
+      "variant": "QR code variant",
+      "short": "Short",
+      "long": "Long"
+    },
     "sidebar": {
       "latest_item": "Newest item: { name }"
     }
